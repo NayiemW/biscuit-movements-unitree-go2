@@ -1,0 +1,16 @@
+[Unit]
+Description=Velocity Helper - SportClient velocity control for Go2
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/velocity-control/velocity_helper.py
+WorkingDirectory=/unitree/module/pet_go
+Restart=always
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

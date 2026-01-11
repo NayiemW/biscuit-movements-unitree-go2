@@ -1,0 +1,16 @@
+[Unit]
+Description=Motion Daemon - UDP receiver for Go2
+After=network.target velocity-helper.service
+
+[Service]
+Type=simple
+ExecStart=/bin/bash -lc "cd /unitree/module/pet_go && python3 /opt/velocity-control/motiond.py"
+WorkingDirectory=/unitree/module/pet_go
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
